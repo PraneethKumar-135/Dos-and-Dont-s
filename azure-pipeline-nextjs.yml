@@ -1,0 +1,81 @@
+trigger:
+  branches:
+    include:
+      - Develop
+      - main
+
+pool:
+  name: Default   # Windows agent
+
+variables:
+  artifactFolder: 'nextapp'
+
+steps:
+# Node
+- task: NodeTool@0
+  inputs:
+    versionSpec: '20.x'
+  displayName: 'Install Node.js'
+
+
+# Select env file (Windows Batch)
+- script: |
+    echo Branch: $(Build.SourceBranchName)
+    if "$(Build.SourceBranchName)"=="main" (
+        echo Using .env.production
+    ) ELSE (
+        echo Using .env.development
+        copy /Y .env.development .env.production
+    )
+  displayName: "Select Environment File into .env.prod"
+
+# Install deps
+- script: npm ci
+  displayName: 'Install Dependencies'
+
+
+# Build Next.js
+- script: |
+    echo Running Next.js build...
+    npm run build
+  displayName: 'Run Next.js Build'
+
+
+# Debug build folder
+- script: |
+    echo .next folder contents:
+    dir .next
+  displayName: 'Debug: Show .next folder'
+  condition: succeededOrFailed()
+
+
+# Prepare deployable content (OLD WAY)
+- powershell: |
+    $dest = "$(Build.ArtifactStagingDirectory)\nextjs"
+    New-Item -ItemType Directory -Force -Path $dest
+
+    Copy-Item package.json $dest -Force
+    Copy-Item package-lock.json $dest -Force -ErrorAction SilentlyContinue
+    Copy-Item next.config.js $dest -Force -ErrorAction SilentlyContinue
+
+    Copy-Item .next -Destination "$dest\.next" -Recurse -Force
+    Copy-Item node_modules -Destination "$dest\node_modules" -Recurse -Force
+    Copy-Item public -Destination "$dest\public" -Recurse -Force -ErrorAction SilentlyContinue
+  displayName: "Prepare Artifact Content (legacy)"
+
+- task: ArchiveFiles@2
+  inputs:
+    rootFolderOrFile: '$(Build.ArtifactStagingDirectory)\nextjs'
+    includeRootFolder: false
+    archiveType: zip
+    archiveFile: '$(Build.ArtifactStagingDirectory)\nextapp.zip'
+    replaceExistingArchive: true
+
+- task: PublishBuildArtifacts@1
+  inputs:
+    PathtoPublish: '$(Build.ArtifactStagingDirectory)\nextapp.zip'
+    ArtifactName: 'nextapp'
+    publishLocation: 'Container'
+  displayName: 'Publish Artifact'
+
+

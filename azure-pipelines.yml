@@ -1,0 +1,55 @@
+trigger:
+  branches:
+    include:
+      - abc
+
+pool:
+  name: Default
+
+variables:
+  buildDir: 'build'
+
+steps:
+- task: NodeTool@0
+  inputs:
+    versionSpec: '18.x'
+  displayName: 'Install Node.js'
+
+- script: |
+    echo Branch: $(Build.SourceBranchName)
+    if "$(Build.SourceBranchName)"=="main" (
+        echo Using .env.production
+    ) ELSE (
+        echo Using .env.development
+        copy /Y .env.development .env.production
+    )
+  displayName: "Select Environment File into .env.prod"
+
+- script: |
+    npm install
+  displayName: 'Install Dependencies'
+
+- script: |
+    echo Running build...
+    npm run build
+  displayName: 'Run React Build'
+
+- script: |
+    echo Build folder contents:
+    dir build
+  displayName: 'Debug: Show build folder'
+  condition: succeededOrFailed()
+
+- task: CopyFiles@2
+  inputs:
+    SourceFolder: '$(System.DefaultWorkingDirectory)/$(buildDir)'
+    Contents: '**'
+    TargetFolder: '$(Build.ArtifactStagingDirectory)'
+  displayName: 'Copy Files to Artifact Staging'
+
+- task: PublishBuildArtifacts@1
+  inputs:
+    PathtoPublish: '$(Build.ArtifactStagingDirectory)'
+    ArtifactName: 'reactapp'
+    publishLocation: 'Container'
+  displayName: 'Publish Artifact'

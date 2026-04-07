@@ -1,0 +1,221 @@
+@import "tailwindcss";
+
+body {
+  font-family: "Roboto", "Open Sans", "Helvetica Neue", Arial, sans-serif;
+}
+
+.App {
+  text-align: center;
+}
+
+.DOD {
+  width: 50px;
+  height: 70px;
+
+  font-family: "Permanent Marker", cursive;
+  font-weight: 400;
+  font-size: 64px;
+  letter-spacing: 0%;
+
+  color: transparent;
+
+  background: linear-gradient(
+    180deg,
+    #03a7ff 20%,
+    rgba(173, 122, 175, 0.98) 50%,
+    #f00c10 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+  margin-bottom: 5px;
+  border: 1px solid black;
+}
+
+.custom-autocomplete {
+  width: 30%;
+  height: 40px;
+  padding: 0 12px;
+  border: none;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+  outline: none;
+  font-size: 16px;
+  background-color: white;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* Google’s autocomplete dropdown */
+/* Container */
+.pac-container {
+  border-radius: 0px 0px 10px 10px !important;
+  margin-top: 1px !important;
+  margin-left: 0px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important;
+  font-size: 15px !important;
+  font-family: "Roboto", sans-serif !important;
+  z-index: 100 !important;
+  overflow: hidden !important;
+  background-color: #fff !important;
+  padding: 6px 0 !important;
+  border: 1px solid transparent !important;
+}
+
+/* Remove top border on first item */
+.pac-container .pac-item:first-child {
+  border-top: none !important;
+}
+
+/* Individual suggestions */
+.pac-item {
+  padding: 12px 16px !important;
+  border-bottom: 1px solid #eee !important;
+  font-weight: 400 !important;
+  line-height: 1.4 !important;
+  color: #333 !important;
+}
+
+/* Last item should not have bottom border */
+.pac-item:last-child {
+  border-bottom: none !important;
+}
+
+/* Hover effect */
+.pac-item:hover {
+  background-color: #f1f3f4 !important;
+  cursor: pointer !important;
+}
+
+/* Main bold title (like place name) */
+.pac-item-query {
+  font-weight: 500 !important;
+  color: #000 !important;
+  font-size: 15px !important;
+}
+
+/* Spin keyframes */
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.logo_dod {
+  cursor: pointer;
+  width: 55px;
+  height: 40px;
+}
+
+@keyframes fill-bar {
+  0% {
+    width: 0;
+  }
+  100% {
+    width: 200px;
+  }
+}
+
+@keyframes move-circle {
+  0% {
+    right: 190px;
+  }
+  100% {
+    right: -8px;
+  }
+}
+
+.animate-fill-bar {
+  animation: fill-bar 2s ease-in-out forwards;
+}
+
+.animate-move-circle {
+  animation: move-circle 2s ease-in-out forwards;
+}
+
+.custom-button {
+  position: relative;
+  width: 100%;
+  padding: 0.5rem 1rem;
+  background-color: transparent;
+  color: black;
+  border-radius: 9999px;
+  border: none;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: background-color 0.3s ease-in-out;
+  outline: none;
+  border: 1px solid black;
+}
+
+.custom-button:hover {
+  background-color: #111;
+  color: white;
+}
+
+.custom-button:focus {
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.5);
+}
+
+.animate-fill-bar {
+  animation: fill-bar 2s ease-in-out forwards;
+}
+
+.animate-move-circle {
+  animation: move-circle 2s ease-in-out forwards;
+}
+
+@keyframes progressShrink {
+  from {
+    width: 100%;
+  }
+  to {
+    width: 0%;
+  }
+}
+
+.animate-progress {
+  animation: progressShrink 3s linear alternate-reverse;
+}
+html {
+  scroll-behavior: smooth;
+}
+
+.Blog_sec .wp-block-quote {
+    padding:16px 32px 32px 32px;
+    background-color: #F6F6F7;
+    border-radius: 12px;
+    margin-top:32px;  
+    border-left-width: 4px;
+    border-left-color: #E8E8EA;
+    font-size:24px!important;
+}
+.Blog_sec .wp-block-quote p{
+    font-size:24px!important;
+}
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px white inset !important;
+  box-shadow: 0 0 0 1000px white inset !important;
+  -webkit-text-fill-color: #000 !important;
+  background-color: transparent !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+.Blog_sec a{
+  color:var(--color-blue-600)
+}
+.Blog_sec a:hover{
+  text-decoration: underline;
+}
+.wp-block-list li{
+  list-style-position: inside;
+}
+.wp-block-table {
+  margin-top:16px
+}

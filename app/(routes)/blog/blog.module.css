@@ -1,0 +1,260 @@
+.blog_card{
+    width:31.5%;
+}
+.authorbox{
+    margin-top:52px;
+}
+.blog_container{
+    max-width: 1137px;
+    padding:57px 0 50px 0;
+    width:100%;    
+}
+
+.blogSec {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  margin-top:-140px
+}
+
+.blog_container {
+  position: relative;
+  z-index: 2;
+}
+.headingCont{
+     padding:85px 0px 124px 0px;
+     position: relative;
+     z-index: 1;
+}
+.blog_card table {
+    width: 100%;
+    border-collapse: collapse;
+}
+ .Blog_sec td,
+.Blog_sec th {
+    border: 1px solid #3b3c4a;
+    padding: 5px 10px;
+}
+.loadMore_btn{
+    margin-top:40px
+}
+.blogcards{
+    display: flex;
+    gap:28px;
+}
+.detailContL {
+    width:67.4%;
+}
+.detailContR {
+    width:29.9%;
+}
+.detailCont{
+    max-width: 1187px;
+    width:100%;
+    padding: 0px 0px 201px 0px
+}
+.blogdetail{
+    margin-top:56px;
+    display: flex;
+    gap:32px;
+    flex-wrap:wrap;
+    width:100%;
+    justify-content: space-between
+}
+.toc{
+   padding:30px
+}
+.toc h3{
+    font-size: 26.7px;
+}
+.toc ul{
+   margin-top:24px
+}
+.blogL{
+    margin-top:20.3px;
+    padding-bottom:17.3px;
+}
+.joinUs{
+    margin-top:32px;
+    padding:30px 28px 26px 28px;
+}
+.blogdetail h1{
+    font-size: 36px;
+}
+.authordetail{
+    margin-top:24px;
+}
+.blogImg{
+    margin-top: 32px;
+    height:462px
+}
+.emailIn{
+    width:60%;
+}
+.subscribe{
+    max-width:36%;
+}
+.Blog_sec p,.Blog_sec li {
+    margin-top:16px;
+    font-size: 16px;
+    color:#3B3C4A;
+    line-height:32px;
+    list-style: disc;
+}
+.Blog_sec h2{
+    margin-top:32px;
+    font-weight: 600;
+    color:#181A2A;
+}
+.Blog_sec img{
+    margin-top:32px;
+     border-radius: 16px;
+     overflow: hidden;
+}
+
+.Blog_sec ul{
+    margin-top:16px;
+    list-style-position: inside!important;
+    list-style: disc;
+    margin-left:20px;
+}
+.Blog_sec h3, .Blog_sec h4, .Blog_sec h5, .Blog_sec  h6{
+    margin-top:32px;
+    font-weight: 600;
+}
+/* Fixed heading sizes (no responsive change) */
+.Blog_sec h2 {
+  font-size: 20px;
+  line-height: 28px;
+}
+
+.Blog_sec h3 {
+  font-size: 18px;
+  line-height: 26px;
+}
+
+.Blog_sec h4 {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.Blog_sec h5 {
+  font-size: 14px;
+  line-height: 22px;
+}
+
+ .Blog_sec ol{
+    margin-top:32px;
+    list-style:decimal!important;
+    list-style-position: inside!important;
+ }
+
+@media screen and (max-width: 1199px) {
+    .blog_container{
+        max-width:100%;
+        padding:40px 20px 50px 20px;
+    }
+     .blogcards{
+        display: flex;
+        gap:20px;
+    }
+    .detailCont{
+        width:100%;  
+        padding: 10px 10px 40px 10px;
+    }
+    .blogdetail{
+       gap:20px;  
+    }
+}
+@media (max-width: 1024px) {
+    .blog_card{
+        width:48%;
+    }
+    .toc{
+        padding:20px
+    }   
+}
+@media (max-width: 768px) {
+    .blog_card{
+        width:48%;
+        gap:15px
+    }
+    .authorbox{
+         margin-top:30px;
+    }
+    .blog_container{
+        max-width: 100%;
+        padding: 20px 20px 60px 20px;
+    }
+    .headingCont{
+        padding:30px 20px 80px 20px;
+    }
+    .blogSec {
+        margin-top:-50px;
+    }
+    
+    .loadMore_btn{
+        margin-top:10px
+    }
+    .detailContR, .detailContL{
+        width:100%;
+    }
+    .blogdetail{
+        gap:50px;
+        display: flex;
+        flex-direction: column;
+    }
+    .toc{
+         padding:20px
+    }
+    .toc h3{
+        font-size: 20px;
+    }
+    .toc ul{
+        margin-top:15px
+    }
+    .blogL{
+        margin-top:15px;
+        padding-bottom:12px;
+    }
+    .joinUs{
+        margin-top:20px;
+        padding:20px 18px 16px 18px;
+    }
+    .blogdetail{
+        margin-top:20px
+    }
+    .blogdetail h1{
+        font-size: 24px;
+    }
+    .authordetail{
+        margin-top:15px;
+    }
+    .blogImg{
+         margin-top: 10px;
+         height:100%;    
+    }
+ 
+    .Blog_sec li{
+        margin-top:10px;
+    }
+    /* .Blog_sec h2{
+        font-size: 18px;
+    }
+    .Blog_sec h3, .Blog_sec h4{
+        font-size: 18px;
+    }
+    .Blog_sec h5, .Blog_sec  h6{
+        font-size: 16px;
+    }
+   */
+    .blogSec {
+        background-size: 100% 200px;
+    }
+}
+@media (max-width: 575px) {
+    .blog_card{
+        width:100%;
+         height:100%;
+    }
+}
